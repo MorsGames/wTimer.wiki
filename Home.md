@@ -180,3 +180,8 @@ Always returns false for a specified interval, after which will return true for 
 |offset [OPTIONAL]|real|Adds an additional offset to the timer in frames. Optional.|
 
 **Returns:** True or false depending on the interval.
+
+&nbsp;
+
+### current_frames ⇒ <code>real</code>
+This is a special variable that can be used to get the frames that have passed so far during the game.
