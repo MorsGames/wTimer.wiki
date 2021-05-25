@@ -15,7 +15,7 @@ Executes the callback function in the given amount of frames.
 &nbsp;
 
 ### timer_ms(callback, duration, repeat[OPTIONAL], arguments...[OPTIONAL]) ⇒ <code>real</code>
-Executes the callback function in the given amount of milliseconds.
+Executes the callback function in the given amount of milliseconds. If you're not making use of delta time you probably might want to use the regular timer function instead.
 
 |Param|Type|Description|
 |---|---|---|
@@ -49,7 +49,18 @@ Stops and destroys the given timer. Does not need to be called manually after th
 |---|---|---|
 |timer|real|The index of the timer to destroy.|
 
-**Returns:** Whether if the given timer was successfully removed or not.
+**Returns:** Whether if the given timer was successfully destroyed or not.
+
+&nbsp;
+
+### timer_destroy_object(id) ⇒ <code>real</code>
+Stops and destroys all timers that either belong to the given instance or all instances of the given object type.
+
+|Param|Type|Description|
+|---|---|---|
+|id|instance_id or object_index|The instance ID or the object index that the timers are assigned to. You can also use the "all" keyword.|
+
+**Returns:** Number of timers that have been successfully destroyed.
 
 &nbsp;
 
@@ -65,13 +76,13 @@ Returns either the duration the given timer, or the trigger function if the time
 &nbsp;
 
 ### timer_get_time(timer) ⇒ <code>real</code>
-Returns the initial duration that was set for the given timer in either frames or miliseconds. If you want to get the remaining duration, use timer_get instead. Returns -1 if the timer doesn't exist or if the timer uses triggers.
+Returns the initial duration that was set for the given timer in either frames or milliseconds. If you want to get the remaining duration, use timer_get instead. Returns -1 if the timer doesn't exist or if the timer uses triggers.
 
 |Param|Type|Description|
 |---|---|---|
 |timer|real|The index of the timer to get the initial duration of.|
 
-**Returns:** How much time the given timer had initially, in frames or miliseconds.
+**Returns:** How much time the given timer had initially, in frames or milliseconds.
 
 &nbsp;
 
@@ -98,6 +109,18 @@ Pauses the given timer, preventing it from progressing.
 
 &nbsp;
 
+### timer_set_paused_object(id, pause[OPTIONAL]) ⇒ <code>real</code>
+Pauses all timers that either belong to the given instance or all instances of the given object type.
+
+|Param|Type|Description|
+|---|---|---|
+|id|instance_id or object_index|The instance ID or the object index that the timers are assigned to. You can also use the "all" keyword.|
+|pause [OPTIONAL]|bool|If the timers should be paused or resumed. When not used, the timers just get toggled. Optional.|
+
+**Returns:** Number of timers that have been successfully paused.
+
+&nbsp;
+
 ### timer_get_paused(timer) ⇒ <code>bool</code>
 Returns whether if the given timer is paused or not.
 
@@ -121,6 +144,18 @@ Changes the speed multiplier of the given timer. If not manually changed, it's 1
 
 &nbsp;
 
+### timer_set_multiplier_object(id, multiplier) ⇒ <code>real</code>
+Changes the speed multipliers of all timers that either belong to the given instance or all instances of the given object type. If not manually changed, it's 1 by default. Has no effect on timers that use triggers.
+
+|Param|Type|Description|
+|---|---|---|
+|id|instance_id or object_index|The instance ID or the object index that the timers are assigned to. You can also use the "all" keyword.|
+|multiplier|real|The new speed multiplier for the timers.|
+
+**Returns:** Number of timers that have their multiplier changed successfully.
+
+&nbsp;
+
 ### timer_get_multiplier(timer) ⇒ <code>real</code>
 Returns the speed multiplier of the given timer. If not manually changed, it's 1 by default. Returns -1 if the given timer doesn't exist.
 
@@ -138,7 +173,7 @@ Changes the current remaining duration or the trigger of the given timer.
 |Param|Type|Description|
 |---|---|---|
 |timer|real|The index of the timer to pause.|
-|duration|real or function|The new remaining duration or the trigger for the given timer.|
+|duration|real or function|The new remaining duration or the trigger function for the given timer.|
 |change_repeat_time [OPTIONAL]|real|When true, only the time used for the future repeats of the given timer is changed. Optional.|
 
 **Returns:** Whether if the given timer's remaining time was successfully changed or not.
