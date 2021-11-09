@@ -58,7 +58,7 @@ Stops and destroys all timers that either belong to the given instance or all in
 
 |Param|Type|Description|
 |---|---|---|
-|id|instance_id or object_index|The instance ID or the object index that the timers are assigned to. You can also use the "all" keyword.|
+|id|instance_id/object_index|The instance ID or the object index that the timers are assigned to. You can also use the "all" keyword.|
 
 **Returns:** Number of timers that have been successfully destroyed.
 
@@ -114,7 +114,7 @@ Pauses all timers that either belong to the given instance or all instances of t
 
 |Param|Type|Description|
 |---|---|---|
-|id|instance_id or object_index|The instance ID or the object index that the timers are assigned to. You can also use the "all" keyword.|
+|id|instance_id/object_index|The instance ID or the object index that the timers are assigned to. You can also use the "all" keyword.|
 |pause [OPTIONAL]|bool|If the timers should be paused or resumed. When not used, the timers just get toggled. Optional.|
 
 **Returns:** Number of timers that have been successfully paused.
@@ -149,7 +149,7 @@ Changes the speed multipliers of all timers that either belong to the given inst
 
 |Param|Type|Description|
 |---|---|---|
-|id|instance_id or object_index|The instance ID or the object index that the timers are assigned to. You can also use the "all" keyword.|
+|id|instance_id/object_index|The instance ID or the object index that the timers are assigned to. You can also use the "all" keyword.|
 |multiplier|real|The new speed multiplier for the timers.|
 
 **Returns:** Number of timers that have their multiplier changed successfully.
@@ -173,7 +173,7 @@ Changes the current remaining duration or the trigger of the given timer.
 |Param|Type|Description|
 |---|---|---|
 |timer|real|The index of the timer to pause.|
-|duration|real or function|The new remaining duration or the trigger function for the given timer.|
+|duration|real/function|The new remaining duration or the trigger function for the given timer.|
 |change_repeat_time [OPTIONAL]|real|When true, only the time used for the future repeats of the given timer is changed. Optional.|
 
 **Returns:** Whether if the given timer's remaining time was successfully changed or not.
