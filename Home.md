@@ -1,4 +1,4 @@
-# WalrusTimer API Reference
+# wTimer API Reference
 
 ### timer(callback, duration, repeat[OPTIONAL], arguments...[OPTIONAL]) ⇒ <code>real</code>
 Executes the callback function in the given amount of frames.
