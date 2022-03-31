@@ -8,7 +8,7 @@ Executes the callback function in the given amount of frames.
 |callback|function|The callback function to execute.|
 |duration|real|Amount of frames it will take for the timer to execute the callback function.|
 |repeat [OPTIONAL]|bool|If the timer will repeat after being completed or will be destroyed. Optional, and false by default.|
-|arguments... [OPTIONAL]|anything|Arguments that can be used with the callback function. You can have a maximum of 16. Optional.|
+|arguments... [OPTIONAL]|mixed|Arguments that can be used with the callback function. You can have a maximum of 16. Optional.|
 
 **Returns:** The ID corresponding to the timer.
 
@@ -22,7 +22,7 @@ Executes the callback function in the given amount of milliseconds. If you're no
 |callback|function|The callback function to execute.|
 |duration|real|Amount of milliseconds it will take for the timer to execute the callback function.|
 |repeat [OPTIONAL]|bool|If the timer will repeat after being completed or will be destroyed. Optional, and false by default.|
-|arguments... [OPTIONAL]|anything|Arguments that can be used with the callback function. You can have a maximum of 16. Optional.|
+|arguments... [OPTIONAL]|mixed|Arguments that can be used with the callback function. You can have a maximum of 16. Optional.|
 
 **Returns:** The ID corresponding to the timer.
 
@@ -36,7 +36,7 @@ Executes the callback function whenever the trigger function returns true.
 |callback|function|The callback function to execute.|
 |trigger|function|The trigger function that will execute the callback function if there's a true return.|
 |repeat [OPTIONAL]|bool|If the timer will repeat after being completed or will be destroyed. Optional, and false by default.|
-|arguments... [OPTIONAL]|anything|Arguments that can be used with the callback function. You can have a maximum of 16. Optional.|
+|arguments... [OPTIONAL]|mixed|Arguments that can be used with the callback function. You can have a maximum of 16. Optional.|
 
 **Returns:** The ID corresponding to the timer.
 
@@ -174,7 +174,7 @@ Changes the current remaining duration or the trigger of the given timer.
 |---|---|---|
 |timer|real|The index of the timer to pause.|
 |duration|real/function|The new remaining duration or the trigger function for the given timer.|
-|change_repeat_time [OPTIONAL]|real|When true, only the time used for the future repeats of the given timer is changed. Optional.|
+|change_repeat_time [OPTIONAL]|bool|When true, only the time used for the future repeats of the given timer is changed. Optional.|
 
 **Returns:** Whether if the given timer's remaining time was successfully changed or not.
 
